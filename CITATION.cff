@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software in your research, please cite it using the metadata below."
 title: "An Open-Source Python Framework for System-Level Techno-Economic and Power-Electronic Modeling of Sustainable Thermoelectric Applications"
 version: "0.1.0"
+doi: 10.5281/zenodo.25549961
 date-released: "2026-12-23"
 license: "GPL-3.0-or-later"
 type: software

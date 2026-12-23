@@ -3,7 +3,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![CI](https://github.com/HosseinJafari2001/tewhr-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/HosseinJafari2001/tewhr-framework/actions/workflows/ci.yml)
-[![DOI](https://img.shields.io/badge/DOI-Pending%20Zenodo%20v0.1.0-lightgrey.svg)](#citation) <!-- TODO_ZENODO_DOI: replace with minted Zenodo badge after tagging v0.1.0 -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25549961.svg)](https://doi.org/10.5281/zenodo.25549961)
 
 **An Open-Source Python Framework for System-Level Techno-Economic and Power-Electronic Modeling of Sustainable Thermoelectric Applications**  
 *Presented at the SUSTENET (COST Action CA24120) Research, Innovation and Networking Workshop, Istanbul, 27–28 February 2027.*
@@ -142,10 +142,10 @@ The `matlab_verification/` directory provides an **optional**, standalone MATLAB
 
 ## Citation
 
-If you use `tewhr-framework` in your research, please cite [`CITATION.cff`](CITATION.cff) (or the BibTeX entry below). After minting the Zenodo release archive, replace `TODO_ZENODO_DOI` with the assigned DOI.
+If you use `tewhr-framework` in your research, please cite [`CITATION.cff`](CITATION.cff) (or the BibTeX entry below).
 
 **Plain text:**
-> Jafari, H. (2026). *An Open-Source Python Framework for System-Level Techno-Economic and Power-Electronic Modeling of Sustainable Thermoelectric Applications* (v0.1.0). University of Bologna. DOI: `TODO_ZENODO_DOI`.
+> Jafari, H. (2026). *An Open-Source Python Framework for System-Level Techno-Economic and Power-Electronic Modeling of Sustainable Thermoelectric Applications* (v0.1.0). University of Bologna. https://doi.org/10.5281/zenodo.25549961
 
 **BibTeX:**
 ```bibtex
@@ -156,7 +156,7 @@ If you use `tewhr-framework` in your research, please cite [`CITATION.cff`](CITA
   version      = {0.1.0},
   institution  = {Department of Electrical, Electronic, and Information Engineering (DEI), University of Bologna},
   url          = {https://github.com/HosseinJafari2001/tewhr-framework},
-  doi          = {TODO_ZENODO_DOI},
+  doi          = {10.5281/zenodo.25549961},
   license      = {GPL-3.0-or-later}
 }
 ```
