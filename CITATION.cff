@@ -20,6 +20,10 @@ authors:
     given-names: "Hossein"
     email: "hossein.jafari2@studio.unibo.it"
     affiliation: "Department of Electrical, Electronic, and Information Engineering (DEI), University of Bologna"
+  - family-names: "Jafari"
+    given-names: "Mohsen"
+    email: "mohsenjafari@stu.nit.ac.ir"
+    affiliation: "Faculty of Mechanical Engineering, Babol Noshirvani University of Technology, Babol, Iran"
 keywords:
   - "thermoelectric"
   - "waste heat recovery"

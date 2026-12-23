@@ -11,6 +11,7 @@ license = { text = "GPL-3.0-or-later" }
 requires-python = ">=3.11"
 authors = [
     { name = "Hossein Jafari", email = "hossein.jafari2@studio.unibo.it" },
+    { name = "Mohsen Jafari", email = "mohsenjafari@stu.nit.ac.ir" },
 ]
 keywords = [
     "thermoelectric",

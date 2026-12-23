@@ -140,17 +140,22 @@ The `matlab_verification/` directory provides an **optional**, standalone MATLAB
 
 ---
 
+## Authors & Contributors
+
+- **Hossein Jafari** — Department of Electrical, Electronic, and Information Engineering (DEI), University of Bologna ([`@HosseinJafari2001`](https://github.com/HosseinJafari2001)) — Framework architecture, coupled electrothermal & power-electronic modeling, techno-economics, UQ/surrogate modeling.
+- **Mohsen Jafari** — Faculty of Mechanical Engineering, Babol Noshirvani University of Technology, Babol, Iran ([`@mohsen0510`](https://github.com/mohsen0510)) — Mechanical & thermal-modeling verification and review.
+
 ## Citation
 
 If you use `tewhr-framework` in your research, please cite [`CITATION.cff`](CITATION.cff) (or the BibTeX entry below).
 
 **Plain text:**
-> Jafari, H. (2026). *An Open-Source Python Framework for System-Level Techno-Economic and Power-Electronic Modeling of Sustainable Thermoelectric Applications* (v0.1.0). University of Bologna. https://doi.org/10.5281/zenodo.25549961
+> Jafari, H., & Jafari, M. (2026). *An Open-Source Python Framework for System-Level Techno-Economic and Power-Electronic Modeling of Sustainable Thermoelectric Applications* (v0.1.0). University of Bologna. https://doi.org/10.5281/zenodo.25549961
 
 **BibTeX:**
 ```bibtex
 @software{jafari_2026_tewhr,
-  author       = {Jafari, Hossein},
+  author       = {Jafari, Hossein and Jafari, Mohsen},
   title        = {An Open-Source Python Framework for System-Level Techno-Economic and Power-Electronic Modeling of Sustainable Thermoelectric Applications},
   year         = {2026},
   version      = {0.1.0},
