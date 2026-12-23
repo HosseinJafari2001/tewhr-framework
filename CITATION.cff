@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the metadata below."
+title: "An Open-Source Python Framework for System-Level Techno-Economic and Power-Electronic Modeling of Sustainable Thermoelectric Applications"
+version: "0.1.0"
+date-released: "2026-12-23"
+license: "GPL-3.0-or-later"
+type: software
+repository-code: "https://github.com/HosseinJafari2001/tewhr-framework"
+abstract: >-
+  Open-source, reproducible Python framework coupling temperature-dependent
+  thermoelectric material presets (Bi2Te3, Mg2Si/HMS, Half-Heusler), nonlinear
+  module-to-heat-exchanger electrothermal balancing with axial thermal-electrical
+  mismatch, modular multi-converter DC-DC MPPT loss modeling, parasitic cooling
+  loads, multi-state industrial duty-cycle integration, unified DCF techno-economics
+  (LCOE, TCO, NPV, discounted payback), and GP-accelerated Sobol global sensitivity
+  analysis. Developed for the SUSTENET (COST Action CA24120) 2027 Workshop.
+authors:
+  - family-names: "Jafari"
+    given-names: "Hossein"
+    email: "hossein.jafari2@studio.unibo.it"
+    affiliation: "Department of Electrical, Electronic, and Information Engineering (DEI), University of Bologna"
+keywords:
+  - "thermoelectric"
+  - "waste heat recovery"
+  - "techno-economic analysis"
+  - "LCOE"
+  - "power electronics"
+  - "MPPT"
+  - "SUSTENET"
+  - "COST Action CA24120"

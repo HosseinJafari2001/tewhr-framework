@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tewhr-framework"
+version = "0.1.0"
+description = "Open-source Python framework for system-level techno-economic and power-electronic modeling of sustainable thermoelectric waste heat recovery systems."
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Hossein Jafari", email = "hossein.jafari2@studio.unibo.it" },
+]
+keywords = [
+    "thermoelectric",
+    "waste-heat-recovery",
+    "techno-economic-analysis",
+    "lcoe",
+    "power-electronics",
+    "mppt",
+    "sensitivity-analysis",
+    "sustenet",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "scikit-learn>=1.3",
+    "SALib>=1.4",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/HosseinJafari2001/tewhr-framework"
+Repository = "https://github.com/HosseinJafari2001/tewhr-framework"
+Issues = "https://github.com/HosseinJafari2001/tewhr-framework/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

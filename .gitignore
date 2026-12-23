@@ -1,0 +1,23 @@
+# Local reference PDFs (copyrighted / non-redistributable)
+local_papers/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Temporary Office lock files
+~$*
+
+# Generated outputs & build artifacts
+outputs/
+*.egg-info/
+build/
+dist/
+
+# MATLAB / Simulink temporary files
+*.asv
+slprj/
+*.slxc
+

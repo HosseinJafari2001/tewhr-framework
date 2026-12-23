@@ -1,0 +1,316 @@
+# ==============================================================================
+# Executable Baseline Industrial Case Configuration — Phase 1 (v0.1)
+# Framework: SUSTENET 2027 (COST Action CA24120) — TE-WHR Framework
+#
+# Every leaf parameter records:
+#   value       : numerical or string value (strict SI internally)
+#   unit        : explicit physical or monetary unit
+#   source_tier : VERIFIED_CORE_LITERATURE
+#               | PEER_REVIEWED_EXTERNAL
+#               | ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED
+#   notes       : provenance and modeling justification
+#
+# Note: configs/literature_params.yaml remains untouched as the immutable audit.
+# ==============================================================================
+
+waste_heat:
+  T_hot_in_K:
+    value: 503.15
+    unit: "K"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Table 1 Location B curing oven (230.0 degC)."
+  T_hot_out_min_K:
+    value: 393.15
+    unit: "K"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Sec. 2.1 minimum atmospheric release temp (120.0 degC)."
+  V_dot_gas_m3_s:
+    value: 11.111111
+    unit: "m3/s"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Sec. 2.1 corrected flow: 40,000 m3/h / 3600."
+  m_dot_gas_kg_s:
+    value: 14.2
+    unit: "kg/s"
+    source_tier: "PEER_REVIEWED_EXTERNAL"
+    notes: "40,000 Nm3/h dry flue gas mass flow (~1.278 kg/Nm3), matching Araiz Table 3-4 ~1.46 MW heat duty and ~101 K gas cooling."
+  T_amb_K:
+    value: 286.15
+    unit: "K"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Sec. 2.1 outdoor ambient temperature (13.0 degC)."
+  duct_length_max_m:
+    value: 30.0
+    unit: "m"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Table 1 Location B maximum exhaust duct length."
+  duct_side_m:
+    value: 0.8
+    unit: "m"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Sec. 2.1 redesigned square duct side (3.2 m2/m outer area)."
+  n_axial_blocks:
+    value: 10
+    unit: "dimensionless"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Fig. 8 axial discretization convergence study."
+  annual_operating_hours:
+    value: 7920.0
+    unit: "h/yr"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Sec. 3 (330 days/yr * 24 h/day)."
+
+furnace_case_panel_b:
+  T_hot_in_K:
+    value: 723.15
+    unit: "K"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Mid-temperature industrial furnace exhaust (450.0 degC) for Panel B sustainable-material comparison."
+  T_hot_out_min_K:
+    value: 423.15
+    unit: "K"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Acid dew-point / process release limit (150.0 degC) for Panel B furnace exhaust."
+  state_delta_T_factors:
+    value: [1.0, 0.816, 0.654, 0.355]
+    unit: "dimensionless"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Proportional scaling of (T_hot_in - T_amb) matching the 4-state industrial curing-oven load profile."
+
+heat_exchanger:
+  fin_spacing_m:
+    value: 0.010
+    unit: "m"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Table 3-4 optimal longitudinal fin spacing (10 mm)."
+  n_fins:
+    value: 280
+    unit: "dimensionless"
+    source_tier: "PEER_REVIEWED_EXTERNAL"
+    notes: "Longitudinal plate fins around 3.2 m duct perimeter at ~11.5 mm pitch (10 mm spacing + 1.5 mm fin thickness)."
+  occupancy_ratio:
+    value: 0.24
+    unit: "dimensionless"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Table 3-4 minimum-LCOE occupancy ratio (N = 14,400 TEMs over 30 m)."
+  module_area_m2:
+    value: 0.0016
+    unit: "m2"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Inferred 40 mm x 40 mm footprint from Araiz Eq. (2)/Fig. 10 and Montecucco (2017) Sec. 2."
+  R_th_h_per_module_K_W:
+    value: 0.42
+    unit: "K/W"
+    source_tier: "PEER_REVIEWED_EXTERNAL"
+    notes: "Effective per-module hot-side HX + contact resistance calibrated to Araiz Fig. 3 & Table 3 (S=10 mm, phi=0.24)."
+
+cooling:
+  R_th_c_fixed_K_W:
+    value: 0.08
+    unit: "K/W"
+    source_tier: "PEER_REVIEWED_EXTERNAL"
+    notes: "Fixed cold-side conductive + TIM contact resistance per module."
+  R_th_c_conv_nom_K_W:
+    value: 0.20
+    unit: "K/W"
+    source_tier: "PEER_REVIEWED_EXTERNAL"
+    notes: "Nominal convective cold-side resistance per module (total nominal R_th,c = 0.28 K/W)."
+  nusselt_exponent:
+    value: 0.8
+    unit: "dimensionless"
+    source_tier: "PEER_REVIEWED_EXTERNAL"
+    notes: "Dittus-Boelter / Gnielinski turbulent convective scaling Nu ~ Re^0.8."
+  delta_p_fan_per_m_Pa:
+    value: 15.63
+    unit: "Pa/m"
+    source_tier: "PEER_REVIEWED_EXTERNAL"
+    notes: "Calibrated to Araiz Table 3 (468.9 Pa over 30 m -> 7,443 W fan power at 11.111 m3/s and eta_fan=0.70)."
+  fan_efficiency:
+    value: 0.70
+    unit: "dimensionless"
+    source_tier: "PEER_REVIEWED_EXTERNAL"
+    notes: "Typical industrial induced-draft centrifugal fan overall wire-to-air efficiency."
+  P_aux_cool_nom_W:
+    value: 2500.0
+    unit: "W"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Active cold-side fan/pump nominal parasitic power in unified industrial case (disabled in pure Araiz benchmark)."
+  flow_ratio_nom:
+    value: 1.0
+    unit: "dimensionless"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Normalized coolant mass flow rate m_dot / m_dot_nom."
+
+power_electronics:
+  modules_per_zone_in_series:
+    value: 3
+    unit: "dimensionless"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "N_s = 10 zones * 3 modules/zone = 30 series modules/string (~80-90 V nominal string voltage)."
+  target_converter_power_W:
+    value: 3500.0
+    unit: "W"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Modular multi-converter architecture (~3-3.5 kW/unit, ~14-16 parallel DC-DC MPPT converters)."
+  sizing_margin:
+    value: 1.15
+    unit: "dimensionless"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "15% converter power rating headroom above nominal array MPP power."
+  c0_quiescent:
+    value: 0.008
+    unit: "dimensionless"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Per-unit no-load/core loss P0 / P_rated_unit."
+  c1_switching:
+    value: 0.022
+    unit: "dimensionless"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Proportional switching loss coefficient k1."
+  c2_conduction:
+    value: 0.015
+    unit: "dimensionless"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Per-unit conduction loss coefficient k2 * I_rated^2 / P_rated (peak eta_conv ~0.956 <= 0.97 Montecucco bound)."
+  eta_mppt:
+    value: 0.985
+    unit: "dimensionless"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Within Montecucco et al. (2017) static bound (>0.99), accounting for dynamic lag."
+  v_min_V:
+    value: 15.0
+    unit: "V"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Minimum converter startup voltage for a 30-module series string."
+  p_min_fraction:
+    value: 0.02
+    unit: "dimensionless"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Minimum power cut-in threshold as fraction of converter rated power."
+
+duty_cycle:
+  name:
+    value: "Industrial 4-State Oven/Kiln Profile"
+    unit: "N/A"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Stationary industrial replacement for non-transferable automotive HWFET cycle in Luo et al. (2025)."
+  states:
+    - name: "full_load"
+      fraction_of_hours: 0.45
+      T_hot_in_K: 503.15
+      gas_flow_scale: 1.00
+    - name: "high_part_load"
+      fraction_of_hours: 0.30
+      T_hot_in_K: 463.15
+      gas_flow_scale: 0.85
+    - name: "low_part_load"
+      fraction_of_hours: 0.15
+      T_hot_in_K: 428.15
+      gas_flow_scale: 0.65
+    - name: "idle_standby"
+      fraction_of_hours: 0.10
+      T_hot_in_K: 363.15
+      gas_flow_scale: 0.40
+
+economics:
+  teg_costs_eur_per_module:
+    bi2te3:
+      value: 20.0
+      unit: "EUR/module"
+      source_tier: "VERIFIED_CORE_LITERATURE"
+      notes: "Araiz et al. (2020) Eq. (5) commercial Bi2Te3 module cost."
+    mg2si_hms:
+      value: 14.0
+      unit: "EUR/module"
+      source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+      notes: "Earth-abundant Mg2Si/HMS target cost (swept +-40% in Sobol GSA)."
+    half_heusler:
+      value: 28.0
+      unit: "EUR/module"
+      source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+      notes: "High-temperature Half-Heusler module cost (swept +-40% in Sobol GSA)."
+  hot_hx_fin_cost_eur_per_m:
+    value: 0.9
+    unit: "EUR/m"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Eq. (6) steel plate fin cost."
+  cold_hx_cost_eur_per_W_th:
+    value: 0.09
+    unit: "EUR/W_th"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Eq. (7) thermosyphon/cold HX cost per W_th rejected."
+  aux_hw_cost_eur_per_W_el:
+    value: 0.4
+    unit: "EUR/W_el"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Eq. (8) SODECA industrial fan/pump marginal cost."
+  pe_cost_eur_per_W_rated:
+    value: 0.35
+    unit: "EUR/W_rated"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Industrial DC-DC MPPT converter & grid-interface electronics CAPEX."
+  insulation_cost_eur_per_m2:
+    value: 5.0
+    unit: "EUR/m2"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) C_extra (used ONLY in araiz_benchmark mode to avoid BoP double-counting)."
+  tim_cost_eur_per_m2:
+    value: 10.0
+    unit: "EUR/m2"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) C_extra (used ONLY in araiz_benchmark mode to avoid BoP double-counting)."
+  assembly_element_cost_eur:
+    value: 0.1
+    unit: "EUR/element"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) C_extra fastener cost (used ONLY in araiz_benchmark mode)."
+  assembly_elements_per_module:
+    value: 4
+    unit: "elements/module"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Fasteners per module/assembly block for Araiz benchmark reproduction."
+  bop_install_fraction:
+    value: 0.20
+    unit: "dimensionless"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Unified industrial BoP/EPC/insulation/TIM/piping/cabling factor (replaces C_extra with zero double-counting)."
+  om_fraction:
+    value: 0.02
+    unit: "1/yr"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Annual O&M as fraction of initial CAPEX (also matches Araiz Table 4 implied CRF)."
+  discount_rate:
+    value: 0.08
+    unit: "dimensionless"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Eq. (10) real discount rate (8%)."
+  project_lifetime_yr:
+    value: 30
+    unit: "yr"
+    source_tier: "VERIFIED_CORE_LITERATURE"
+    notes: "Araiz et al. (2020) Eq. (10) structural project lifetime."
+  pe_lifetime_yr:
+    value: 12
+    unit: "yr"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Power electronics mid-life replacement interval."
+  aux_lifetime_yr:
+    value: 10
+    unit: "yr"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "Industrial fan/pump replacement interval."
+  teg_lifetime_yr:
+    value: 15
+    unit: "yr"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "TEG module thermal-cycling replacement interval (resets degradation age)."
+  electricity_tariff_eur_per_kWh:
+    value: 0.15
+    unit: "EUR/kWh"
+    source_tier: "PEER_REVIEWED_EXTERNAL"
+    notes: "Eurostat EU non-household industrial electricity tariff benchmark."
+  teg_annual_degradation:
+    value: 0.005
+    unit: "1/yr"
+    source_tier: "ENGINEERING_ASSUMPTION_SENSITIVITY_SCOPED"
+    notes: "0.5%/yr linear module performance degradation between replacements."

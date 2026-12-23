@@ -1,0 +1,1627 @@
+# ==============================================================================
+# Literature-Extracted Parameter Specification for Open-Source TE-WHR Framework
+# Project: SUSTENET 2027 (COST Action CA24120) — Hossein Jafari, Univ. Bologna
+#
+# STRICT SCHEMA RULE (enforced on every leaf mapping):
+#   value                  : numeric/string/list/bool or "NEEDS_EXTERNAL_CITATION"
+#   unit                   : explicit unit string (SI preferred in baseline case)
+#   source_paper           : exact citation key or "NEEDS_EXTERNAL_CITATION"
+#   table_or_section       : exact Table / Section / Eq. / Fig. / Page
+#   original_currency_year : currency and reference/publication year, or "N/A"
+#   notes                  : derivation, unit conversion, typo flag, or gap note
+#
+# STRICT ACCURACY RULE:
+#   Zero fabricated values. Any parameter absent from the three core PDFs is
+#   explicitly tagged value: "NEEDS_EXTERNAL_CITATION".
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. BENCHMARK VALIDATION CASE — Araiz et al. (2020) exact inputs & targets
+#    Original paper units retained for 1-to-1 reproduction / unit testing.
+# ------------------------------------------------------------------------------
+benchmark_validation_case:
+  waste_heat_source:
+    gas_inlet_temp:
+      value: 230.0
+      unit: "degC"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3; Table 1 (Location B), p. 4"
+      original_currency_year: "N/A"
+      notes: "Curing oven exhaust stream in a stone wool plant, Navarre, Spain."
+    gas_outlet_temp_min:
+      value: 120.0
+      unit: "degC"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, pp. 3-4"
+      original_currency_year: "N/A"
+      notes: "Minimum allowed atmospheric release temperature."
+    gas_volumetric_flow:
+      value: 40000.0
+      unit: "m3/h"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3; Table 1 (Location B), p. 4"
+      original_currency_year: "N/A"
+      notes: "Table 1 misprints unit as m3/s; text (p. 3) and Nomenclature confirm m3/h (11.111 m3/s, v = 17.36 m/s in 0.64 m2 duct)."
+    duct_length_max:
+      value: 30.0
+      unit: "m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3; Table 1 (Location B), p. 4"
+      original_currency_year: "N/A"
+      notes: "Maximum available vertical exhaust pipe length."
+    original_duct_diameter:
+      value: 0.9
+      unit: "m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3; Table 1 (Location B), p. 4"
+      original_currency_year: "N/A"
+      notes: "Original circular cross-section diameter (area 0.6362 m2)."
+    square_duct_side:
+      value: 0.8
+      unit: "m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Redesigned square duct for TEG mounting (area 0.64 m2, outer perimeter 3.2 m/m, 96 m2 over 30 m)."
+    ambient_temp:
+      value: 13.0
+      unit: "degC"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Average outdoor ambient air temperature at plant site."
+    ambient_wind_speed:
+      value: 3.8
+      unit: "m/s"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Average outdoor wind speed driving thermosyphon condenser convection."
+    annual_operating_hours:
+      value: 7920.0
+      unit: "h/yr"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 3, p. 8"
+      original_currency_year: "N/A"
+      notes: "Corresponds to 330 days/yr at 24 h/day (capacity factor 0.90411)."
+    axial_discretization_blocks:
+      value: 10
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5; Fig. 8, p. 7"
+      original_currency_year: "N/A"
+      notes: "Number of axial duct blocks selected from convergence study."
+    gas_density:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "kg/m3"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Omitted in Araiz et al. (2020) Section 2.1-2.2"
+      original_currency_year: "N/A"
+      notes: "Exhaust gas composition and density rho_g(T) are not stated numerically in Araiz et al. (2020)."
+    gas_specific_heat_cp:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "J/(kg*K)"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Omitted in Araiz et al. (2020) Eq. (4), p. 5"
+      original_currency_year: "N/A"
+      notes: "Required by Eq. (4); not tabulated in Araiz et al. (2020). Use standard dry-air/flue-gas cp(T)."
+    fan_efficiency:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Omitted in Araiz et al. (2020) Eq. (1), p. 3"
+      original_currency_year: "N/A"
+      notes: "Required by Eq. (1) W_aux = dP_fan * V_g / eta_fan; numerical value not reported."
+
+  teg_module:
+    model_name:
+      value: "Marlow TG12-8-01"
+      unit: "N/A"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3; Ref. [28]"
+      original_currency_year: "2016 datasheet (Ref. [28])"
+      notes: "Commercial Bi2Te3 thermoelectric generator module."
+    max_operating_temp:
+      value: 230.0
+      unit: "degC"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Rated maximum hot-side temperature matching Location B curing oven gas temperature."
+    leg_fd_nodes:
+      value: 10
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Fig. 7, p. 7"
+      original_currency_year: "N/A"
+      notes: "10 finite-difference nodes per p-type and n-type leg (T_n1..T_n10, T_p1..T_p10)."
+    module_area_inferred:
+      value: 0.0016
+      unit: "m2"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Inferred from Eq. (2), p. 4 & Fig. 10, p. 8"
+      original_currency_year: "N/A"
+      notes: "Not printed in prose; cross-check against Fig. 10 module counts confirms 40 mm x 40 mm = 0.0016 m2. Verify against Marlow TG12-8 datasheet [28]."
+    seebeck_coeff:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "V/K"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Delegated to Marlow Ref. [28] & Aranguren Ref. [18]"
+      original_currency_year: "N/A"
+      notes: "Temperature-dependent alpha(T) omitted from Araiz et al. (2020) text."
+    electrical_resistivity:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "Ohm*m"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Delegated to Marlow Ref. [28] & Aranguren Ref. [18]"
+      original_currency_year: "N/A"
+      notes: "Temperature-dependent rho_e(T) omitted from Araiz et al. (2020) text."
+    thermal_conductivity:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "W/(m*K)"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Delegated to Marlow Ref. [28] & Aranguren Ref. [18]"
+      original_currency_year: "N/A"
+      notes: "Temperature-dependent k_th(T) omitted from Araiz et al. (2020) text."
+    thermocouple_count:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Delegated to Marlow Ref. [28]"
+      original_currency_year: "N/A"
+      notes: "Number of p-n couples per module omitted from Araiz et al. (2020)."
+    leg_geometry:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "m"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Delegated to Marlow Ref. [28]"
+      original_currency_year: "N/A"
+      notes: "Leg cross-sectional area and height omitted from Araiz et al. (2020)."
+
+  heat_exchangers:
+    hot_fin_height:
+      value: 50.0
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 4"
+      original_currency_year: "N/A"
+      notes: "Internal longitudinal steel plate fins inside square exhaust duct."
+    hot_fin_thickness:
+      value: 1.5
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 4"
+      original_currency_year: "N/A"
+      notes: "Printed as 'width' (thickness) of internal longitudinal fins."
+    hot_fin_spacing_levels:
+      value: [6.0, 10.0, 14.0]
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Table 2, p. 7; Table 3, p. 9"
+      original_currency_year: "N/A"
+      notes: "Optimal fin spacing S = 10 mm for both Table 4 benchmark cases."
+    occupancy_ratio_levels:
+      value: [0.08, 0.24, 0.40, 0.56, 0.72]
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Table 2, p. 7; Table 3, p. 9"
+      original_currency_year: "N/A"
+      notes: "Duct coverage fraction delta = N * A_TEM / A_d (Eq. 2). Prose p. 8 contains typo '0.28' for '0.24'."
+    cold_evaporator_width:
+      value: 400.0
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Copper evaporator; 2 side-by-side per 0.8 m duct face (8 evaporators per 0.3 m axial row)."
+    cold_evaporator_height:
+      value: 300.0
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Matches 0.3 m axial quantization of L_c in Table 3."
+    cold_evaporator_wall_thickness:
+      value: 3.0
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Copper evaporator wall thickness ('3 mm-wide-walls')."
+    thermosyphon_working_fluid:
+      value: "water"
+      unit: "N/A"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Biphasic thermosyphon (TSP) working fluid."
+    condenser_height:
+      value: 300.0
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Condenser section height."
+    condenser_tube_outer_diameter:
+      value: 7.0
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Copper condenser tubes."
+    condenser_tube_wall_thickness:
+      value: 1.0
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Copper tube wall thickness."
+    condenser_tube_tilt_angle:
+      value: 5.0
+      unit: "deg"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5; Ref. [29]"
+      original_currency_year: "N/A"
+      notes: "Inclination angle for gravity-assisted condensate return."
+    condenser_tube_length:
+      value: 3.4
+      unit: "m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Total length per condenser tube."
+    condenser_tube_levels:
+      value: 8
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Number of levels into which each tube is divided."
+    condenser_tube_count_levels:
+      value: [20, 30, 40]
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Table 2, p. 7; Fig. 11, p. 8"
+      original_currency_year: "N/A"
+      notes: "20 tubes chosen for Table 3 and Table 4 (40 tubes gave <= +0.5% gross power gain)."
+    condenser_fin_height:
+      value: 30.0
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Aluminium air-side condenser fins."
+    condenser_fin_spacing:
+      value: 5.0
+      unit: "mm"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 5"
+      original_currency_year: "N/A"
+      notes: "Aluminium fin pitch on condenser tubes."
+    R_HE_h_lookup_fluent:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "K/W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz et al. (2020) Fig. 3, p. 4 (graphical only)"
+      original_currency_year: "N/A"
+      notes: "Per-TEM hot-side resistance from ANSYS Fluent (v = 5-30 m/s, S = 6/10/14 mm, delta = 0.08-0.72); no closed-form correlation printed."
+    delta_P_fan_lookup_fluent:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "Pa/m"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz et al. (2020) Fig. 4, p. 5 (graphical only)"
+      original_currency_year: "N/A"
+      notes: "Pressure drop per 1 m duct from ANSYS Fluent (approx. S=10 mm: 155/260/405/575 Pa at 15/20/25/30 m/s); replace with correlation or digitized table."
+    R_cont_h:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "K/W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz et al. (2020) Fig. 7, p. 7 (symbol only)"
+      original_currency_year: "N/A"
+      notes: "Hot-side thermal contact resistance; omitted numerically from paper."
+    R_cont_c:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "K/W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz et al. (2020) Fig. 7, p. 7 (symbol only)"
+      original_currency_year: "N/A"
+      notes: "Cold-side thermal contact resistance; omitted numerically from paper."
+    R_scr:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "K/W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz et al. (2020) Fig. 7, p. 7 (symbol only)"
+      original_currency_year: "N/A"
+      notes: "Thermal bypass resistance through clamping screws/assembly; omitted numerically."
+    R_loss:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "K/W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz et al. (2020) Fig. 7, p. 7 (symbol only)"
+      original_currency_year: "N/A"
+      notes: "Thermal bypass resistance through insulation; omitted numerically."
+
+  capex_and_economics:
+    teg_module_unit_cost:
+      value: 20.0
+      unit: "EUR/module"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (5), p. 6; Refs. [28, 30, 31]"
+      original_currency_year: "EUR (2016/2018 vendor quotes; 2020 pub)"
+      notes: "No explicit inflation base year stated in paper."
+    hot_hx_fin_unit_cost:
+      value: 0.9
+      unit: "EUR/m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (6), p. 6"
+      original_currency_year: "EUR (2020 pub; year unstated)"
+      notes: "Steel plate fin sheets per meter of fin length (C_H_HE = 0.9 * n_fin * L_c)."
+    cold_hx_condenser_base_cost:
+      value: 0.06
+      unit: "EUR/W_th"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 6; Ref. [32]"
+      original_currency_year: "EUR (2018 SEREVA quote; 2020 pub)"
+      notes: "Commercial SEREVA refrigeration condenser base cost per watt thermal rejected."
+    cold_hx_evaporator_multiplier:
+      value: 1.5
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 6"
+      original_currency_year: "N/A"
+      notes: "Multiplier applied to condenser base cost to include evaporator fabrication (1.5 * 0.06 = 0.09 EUR/W_th)."
+    cold_hx_tsp_unit_cost:
+      value: 0.09
+      unit: "EUR/W_th"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (7), p. 6"
+      original_currency_year: "EUR (2018 quote basis; 2020 pub)"
+      notes: "Total biphasic thermosyphon cost per watt thermal rejected to ambient."
+    fan_upgrade_unit_cost:
+      value: 0.4
+      unit: "EUR/W_el"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (8), p. 6; Ref. [33]"
+      original_currency_year: "EUR (2018 SODECA quote; 2020 pub)"
+      notes: "Marginal fan CAPEX per watt of auxiliary electric consumption W_aux."
+    insulation_unit_cost:
+      value: 5.0
+      unit: "EUR/m2"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 6 (C_extra prose)"
+      original_currency_year: "EUR (2020 pub; year unstated)"
+      notes: "Included in C_extra."
+    tim_unit_cost:
+      value: 10.0
+      unit: "EUR/m2"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 6 (C_extra prose)"
+      original_currency_year: "EUR (2020 pub; year unstated)"
+      notes: "Thermal interface material included in C_extra."
+    assembly_element_unit_cost:
+      value: 0.1
+      unit: "EUR/element"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 6 (C_extra prose)"
+      original_currency_year: "EUR (2020 pub; year unstated)"
+      notes: "Screws, nuts, fasteners included in C_extra; total count per unit omitted."
+    assembly_elements_count:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Omitted in Araiz et al. (2020) Section 2.2, p. 6"
+      original_currency_year: "N/A"
+      notes: "Number of screws/fasteners per module or evaporator not reported."
+    discount_rate:
+      value: 0.08
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (10), p. 7; Ref. [35]"
+      original_currency_year: "2015 IEA/NEA report (Ref. [35])"
+      notes: "Printed as 8% in prose; entered as decimal 0.08 for (1+k)^t in Eq. (10)."
+    system_lifetime:
+      value: 30
+      unit: "yr"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (10), p. 7"
+      original_currency_year: "N/A"
+      notes: "Expected project lifetime n = 30 years."
+    annual_om_cost:
+      value: 0.0
+      unit: "EUR/yr"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 7"
+      original_currency_year: "EUR (2020 pub)"
+      notes: "Explicitly assumed M_t = 0 in Araiz benchmark (verify against Table 4 LCOE discrepancy)."
+    annual_fuel_cost:
+      value: 0.0
+      unit: "EUR/yr"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 7"
+      original_currency_year: "EUR (2020 pub)"
+      notes: "F_t = 0 (industrial waste heat considered free)."
+    dismantling_cost:
+      value: 0.0
+      unit: "EUR"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 7; Ref. [35]"
+      original_currency_year: "EUR (2020 pub)"
+      notes: "D_t = 0 (assumed offset by residual value)."
+
+  published_validation_targets:
+    optimal_min_cost_delta_0p24:
+      occupied_length_Lc:
+        value: 30.0
+        unit: "m"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3 (S=10 mm, delta=0.24), p. 9"
+        original_currency_year: "N/A"
+        notes: "20 condenser tubes."
+      gas_outlet_temp:
+        value: 129.0
+        unit: "degC"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3 (S=10 mm, delta=0.24), p. 9"
+        original_currency_year: "N/A"
+        notes: "Above 120 degC release limit."
+      gross_power_Wgen:
+        value: 48316.0
+        unit: "W"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3, p. 9; Table 4 col. 2 (mislabeled W_net), p. 10"
+        original_currency_year: "N/A"
+        notes: "Table 4 col. 2 prints this gross value under header W_net."
+      aux_fan_power_Waux:
+        value: 7440.0
+        unit: "W"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3 (S=10 mm, delta=0.24), p. 9"
+        original_currency_year: "N/A"
+        notes: "Internal-fin parasitic fan power."
+      net_power_Wnet:
+        value: 40877.0
+        unit: "W"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3 (S=10 mm, delta=0.24), p. 9"
+        original_currency_year: "N/A"
+        notes: "1-W rounding artifact vs. 48316 - 7440 = 40876 W. Confirmed by E_year and Inst. cost."
+      aux_to_gen_ratio:
+        value: 0.153986
+        unit: "dimensionless"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Derived from Table 3, p. 9"
+        original_currency_year: "N/A"
+        notes: "7440 / 48316 = 15.40% parasitic share."
+      annual_energy_Eyear:
+        value: 324.0
+        unit: "MWh/yr"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3, p. 9; Table 4, p. 10"
+        original_currency_year: "N/A"
+        notes: "Exact 40.877 kW * 7920 h = 323.75 MWh/yr."
+      thermal_efficiency:
+        value: 0.033
+        unit: "dimensionless"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 4 (delta=0.24), p. 10"
+        original_currency_year: "N/A"
+        notes: "Printed as 3.3%."
+      total_investment:
+        value: 434477.0
+        unit: "EUR"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 4 (delta=0.24), p. 10"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "Printed with spacing typo '43 4477'; confirmed by 10.63 * 40877 = 434522 EUR."
+      specific_installation_cost:
+        value: 10.63
+        unit: "EUR/W"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 4 (delta=0.24), p. 10"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "434477 / 40877 = 10.6289 EUR/W_net."
+      lcoe_reported:
+        value: 14.6
+        unit: "cEUR/kWh"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 4 (delta=0.24), p. 10; Fig. 15, p. 10"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "DISCREPANCY FLAG: implies CRF_eff = 0.1088 yr^-1, NOT reproducible from Eq. (10) with M_t=0, k=8%, n=30, 7920 h/yr."
+      lcoe_recomputed_eq10_t1:
+        value: 11.04
+        unit: "cEUR/kWh"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Recomputed from Eq. (10), p. 7 using Table 3-4 values"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "(434477/1.08) / (323745.84 * PVF(8%,30)) * 100 = 11.04 cEUR/kWh (32% below reported 14.6)."
+      lcoe_recomputed_t0_m0:
+        value: 11.92
+        unit: "cEUR/kWh"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Recomputed standard t=0 DCF using Table 3-4 values"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "434477 / (323745.84 * PVF(8%,30)) * 100 = 11.92 cEUR/kWh (22% below reported 14.6; adding 2%/yr O&M gives 14.60)."
+
+    optimal_max_power_delta_0p40:
+      occupied_length_Lc:
+        value: 23.7
+        unit: "m"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3 (S=10 mm, delta=0.40), p. 9"
+        original_currency_year: "N/A"
+        notes: "20 condenser tubes; shorter duct length limited by 120 degC outlet temperature constraint."
+      gas_outlet_temp:
+        value: 120.8
+        unit: "degC"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3 (S=10 mm, delta=0.40), p. 9"
+        original_currency_year: "N/A"
+        notes: "Just above 120 degC plant release limit."
+      gross_power_Wgen:
+        value: 51648.0
+        unit: "W"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3, p. 9; Table 4 col. 2 (mislabeled W_net), p. 10"
+        original_currency_year: "N/A"
+        notes: "Table 4 col. 2 prints this gross value under header W_net."
+      aux_fan_power_Waux:
+        value: 5810.0
+        unit: "W"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3 (S=10 mm, delta=0.40), p. 9"
+        original_currency_year: "N/A"
+        notes: "Lower than delta=0.24 because occupied duct length L_c = 23.7 m < 30.0 m."
+      net_power_Wnet:
+        value: 45838.0
+        unit: "W"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3 (S=10 mm, delta=0.40), p. 9"
+        original_currency_year: "N/A"
+        notes: "Exact: 51648 - 5810 = 45838 W."
+      aux_to_gen_ratio:
+        value: 0.112492
+        unit: "dimensionless"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Derived from Table 3, p. 9"
+        original_currency_year: "N/A"
+        notes: "5810 / 51648 = 11.25% parasitic share."
+      annual_energy_Eyear:
+        value: 363.0
+        unit: "MWh/yr"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 3, p. 9; Table 4, p. 10"
+        original_currency_year: "N/A"
+        notes: "Exact 45.838 kW * 7920 h = 363.04 MWh/yr."
+      thermal_efficiency:
+        value: 0.033
+        unit: "dimensionless"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 4 (delta=0.40), p. 10"
+        original_currency_year: "N/A"
+        notes: "Printed as 3.3%."
+      total_investment:
+        value: 531523.0
+        unit: "EUR"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 4 (delta=0.40), p. 10"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "Printed with spacing typo '53 1523'; confirmed by 11.60 * 45838 = 531721 EUR."
+      specific_installation_cost:
+        value: 11.60
+        unit: "EUR/W"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 4 (delta=0.40), p. 10"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "531523 / 45838 = 11.5957 EUR/W_net."
+      lcoe_reported:
+        value: 15.9
+        unit: "cEUR/kWh"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Table 4 (delta=0.40), p. 10; Fig. 15, p. 10"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "DISCREPANCY FLAG: implies CRF_eff = 0.1086 yr^-1, NOT reproducible from Eq. (10) with M_t=0, k=8%, n=30, 7920 h/yr."
+      lcoe_recomputed_eq10_t1:
+        value: 12.04
+        unit: "cEUR/kWh"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Recomputed from Eq. (10), p. 7 using Table 3-4 values"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "(531523/1.08) / (363036.96 * PVF(8%,30)) * 100 = 12.04 cEUR/kWh (32% below reported 15.9)."
+      lcoe_recomputed_t0_m0:
+        value: 13.01
+        unit: "cEUR/kWh"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Recomputed standard t=0 DCF using Table 3-4 values"
+        original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+        notes: "531523 / (363036.96 * PVF(8%,30)) * 100 = 13.01 cEUR/kWh (22% below reported 15.9; adding 2%/yr O&M gives 15.93)."
+
+    all_15_cases_aux_ratio_range:
+      min_aux_to_gen_ratio:
+        value: 0.089432
+        unit: "dimensionless"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Derived from Table 3 (S=14 mm, delta=0.72), p. 9"
+        original_currency_year: "N/A"
+        notes: "3787 / 42345 = 8.94% minimum parasitic fan power share across all 15 reported cases."
+      max_aux_to_gen_ratio:
+        value: 0.869728
+        unit: "dimensionless"
+        source_paper: "Araiz et al. (2020)"
+        table_or_section: "Derived from Table 3 (S=6 mm, delta=0.08), p. 9"
+        original_currency_year: "N/A"
+        notes: "18640 / 21432 = 86.97% maximum parasitic fan power share across all 15 reported cases."
+
+# ------------------------------------------------------------------------------
+# 2. INDUSTRIAL BASELINE CASE — Harmonized to EUR and strict SI units
+#    Combines exact SI-converted Araiz et al. (2020) industrial baseline and
+#    Montecucco et al. (2017) empirical MPPT/converter upper bounds.
+#    Every missing framework input is explicitly tagged NEEDS_EXTERNAL_CITATION.
+# ------------------------------------------------------------------------------
+industrial_baseline_case:
+  boundary_conditions_si:
+    gas_inlet_temp_K:
+      value: 503.15
+      unit: "K"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Table 1 (Location B), p. 4"
+      original_currency_year: "N/A"
+      notes: "Exact SI conversion: 230.0 degC + 273.15."
+    gas_outlet_temp_min_K:
+      value: 393.15
+      unit: "K"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, pp. 3-4"
+      original_currency_year: "N/A"
+      notes: "Exact SI conversion: 120.0 degC + 273.15."
+    gas_volumetric_flow_m3_s:
+      value: 11.111111
+      unit: "m3/s"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3; Table 1 (unit corrected)"
+      original_currency_year: "N/A"
+      notes: "Exact SI conversion: 40000 m3/h / 3600 s/h."
+    ambient_temp_K:
+      value: 286.15
+      unit: "K"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Exact SI conversion: 13.0 degC + 273.15."
+    ambient_wind_speed_m_s:
+      value: 3.8
+      unit: "m/s"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Already in SI units."
+    duct_length_max_m:
+      value: 30.0
+      unit: "m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Table 1 (Location B), p. 4"
+      original_currency_year: "N/A"
+      notes: "Already in SI units."
+    square_duct_side_m:
+      value: 0.8
+      unit: "m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Already in SI units."
+    hot_fin_height_m:
+      value: 0.050
+      unit: "m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 4"
+      original_currency_year: "N/A"
+      notes: "Exact SI conversion: 50 mm / 1000."
+    hot_fin_thickness_m:
+      value: 0.0015
+      unit: "m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 4"
+      original_currency_year: "N/A"
+      notes: "Exact SI conversion: 1.5 mm / 1000."
+    hot_fin_spacing_baseline_m:
+      value: 0.010
+      unit: "m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Table 3 & Table 4, pp. 9-10"
+      original_currency_year: "N/A"
+      notes: "Exact SI conversion: optimal 10 mm / 1000."
+    annual_operating_time_s:
+      value: 28512000.0
+      unit: "s/yr"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 3, p. 8"
+      original_currency_year: "N/A"
+      notes: "Exact SI conversion: 7920 h/yr * 3600 s/h."
+    capacity_factor:
+      value: 0.90411
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Derived from Section 3, p. 8"
+      original_currency_year: "N/A"
+      notes: "7920 / 8760 = 0.90411 (330 days/yr continuous)."
+    aux_parasitic_ratio_baseline:
+      value: 0.153986
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Derived from Table 3 (S=10 mm, delta=0.24), p. 9"
+      original_currency_year: "N/A"
+      notes: "Baseline reference range from Araiz optimal designs: 0.1125 (delta=0.40) to 0.1540 (delta=0.24)."
+
+  power_electronics_upper_bounds:
+    mppt_tracking_efficiency_upper_bound:
+      value: 0.99
+      unit: "dimensionless"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 3; Ref. [16]"
+      original_currency_year: "2015 KM2-series report (Ref. [16])"
+      notes: "Reported as '>99%' for KM2-30V synchronous Buck-Boost converter in stove CHP lab setup; upper bound only, NOT a load curve."
+    dcdc_conversion_efficiency_peak_upper_bound:
+      value: 0.97
+      unit: "dimensionless"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 3; Ref. [16]"
+      original_currency_year: "2015 KM2-series report (Ref. [16])"
+      notes: "Reported as 'up to 97%' peak electrical efficiency for KM2-30V; upper bound only, NOT a part-load curve."
+
+  capex_and_dcf_eur:
+    teg_module_unit_cost_eur:
+      value: 20.0
+      unit: "EUR/module"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (5), p. 6"
+      original_currency_year: "EUR (2016/2018 quotes; 2020 pub)"
+      notes: "Unadjusted nominal EUR from Araiz et al. (2020); inflation escalation requires external index."
+    hot_hx_fin_unit_cost_eur_m:
+      value: 0.9
+      unit: "EUR/m"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (6), p. 6"
+      original_currency_year: "EUR (2020 pub; year unstated)"
+      notes: "Unadjusted nominal EUR."
+    cold_hx_tsp_unit_cost_eur_W_th:
+      value: 0.09
+      unit: "EUR/W_th"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (7), p. 6"
+      original_currency_year: "EUR (2018 SEREVA quote; 2020 pub)"
+      notes: "Unadjusted nominal EUR per watt thermal rejected."
+    fan_upgrade_unit_cost_eur_W_el:
+      value: 0.4
+      unit: "EUR/W_el"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (8), p. 6"
+      original_currency_year: "EUR (2018 SODECA quote; 2020 pub)"
+      notes: "Unadjusted nominal EUR per watt electric auxiliary fan power."
+    insulation_unit_cost_eur_m2:
+      value: 5.0
+      unit: "EUR/m2"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 6"
+      original_currency_year: "EUR (2020 pub; year unstated)"
+      notes: "Unadjusted nominal EUR."
+    tim_unit_cost_eur_m2:
+      value: 10.0
+      unit: "EUR/m2"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 6"
+      original_currency_year: "EUR (2020 pub; year unstated)"
+      notes: "Unadjusted nominal EUR."
+    assembly_element_unit_cost_eur:
+      value: 0.1
+      unit: "EUR/element"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, p. 6"
+      original_currency_year: "EUR (2020 pub; year unstated)"
+      notes: "Unadjusted nominal EUR."
+    real_discount_rate:
+      value: 0.08
+      unit: "dimensionless"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (10), p. 7; Ref. [35]"
+      original_currency_year: "2015 IEA/NEA report"
+      notes: "Baseline industrial real discount rate (sensitivity recommended: e.g. 0.05-0.12)."
+    project_lifetime_yr:
+      value: 30
+      unit: "yr"
+      source_paper: "Araiz et al. (2020)"
+      table_or_section: "Section 2.2, Eq. (10), p. 7"
+      original_currency_year: "N/A"
+      notes: "Plant/HX structural lifetime; TEG module replacement interval tracked separately below."
+
+  sustainable_material_presets:
+    bi2te3_commercial_baseline:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "alpha(T), sigma(T), kappa(T), T_max, EUR/module"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "Obtain temperature-dependent curves from Marlow TG12-8 [28], GM250-241-10-12 datasheet, or peer-reviewed Bi2Te3 characterization."
+    mg2si_n_type:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "alpha(T), sigma(T), kappa(T), T_max, EUR/kg"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "Earth-abundant sustainable n-type candidate for mid-temperature industrial WHR (500-800 K); requires external materials literature."
+    higher_manganese_silicide_hms_p_type:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "alpha(T), sigma(T), kappa(T), T_max, EUR/kg"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "Sustainable p-type partner to Mg2Si for mid-temperature TE-WHR; requires external materials literature."
+    half_heusler:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "alpha(T), sigma(T), kappa(T), T_max, EUR/kg"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "High-temperature robust TE material preset (e.g., ZrNiSn/NbFeSb); requires external materials literature."
+    skutterudite:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "alpha(T), sigma(T), kappa(T), T_max, EUR/kg"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "Mid-to-high temperature TE candidate; note Co/Sb criticality vs. SUSTENET sustainability goals."
+
+  thermal_network_missing:
+    hot_gas_density:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "kg/m3"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from Araiz et al. (2020)"
+      original_currency_year: "N/A"
+      notes: "Use ideal-gas / flue-gas property library (e.g., CoolProp) evaluated at block mean temperature."
+    hot_gas_specific_heat:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "J/(kg*K)"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from Araiz et al. (2020)"
+      original_currency_year: "N/A"
+      notes: "Use flue-gas / dry-air cp(T) correlation."
+    hot_side_hx_u_value_or_nusselt_corr:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "W/(m2*K)"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz et al. (2020) uses ANSYS Fluent (Fig. 3)"
+      original_currency_year: "N/A"
+      notes: "Replace graphical CFD lookup with Gnielinski/Petukhov + fin-efficiency correlation plus fouling resistance."
+    cold_side_hx_u_value_or_r_th:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "W/(m2*K)"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Delegated to Araiz et al. (2017) Ref. [27]"
+      original_currency_year: "N/A"
+      notes: "Requires thermosyphon boiling/condensation correlations or water-cooled plate HX correlation."
+    hot_side_contact_thermal_resistance:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "m2*K/W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz (2020) Fig. 7; Luo (2025) Ref. [31]; Montecucco (2017) Sec. 2"
+      original_currency_year: "N/A"
+      notes: "Pressure- and TIM-dependent contact resistance R''_tc(P) absent from all 3 PDFs."
+    cold_side_contact_thermal_resistance:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "m2*K/W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz (2020) Fig. 7; Luo (2025) Ref. [31]; Montecucco (2017) Sec. 2"
+      original_currency_year: "N/A"
+      notes: "Pressure- and TIM-dependent contact resistance R''_tc(P) absent from all 3 PDFs."
+    assembly_screw_bypass_resistance:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "K/W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz et al. (2020) Fig. 7 (symbol only)"
+      original_currency_year: "N/A"
+      notes: "Compute from fastener geometry, count, and stainless/steel conductivity once mechanical design is fixed."
+    insulation_bypass_resistance:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "K/W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz et al. (2020) Fig. 7 (symbol only)"
+      original_currency_year: "N/A"
+      notes: "Compute from mineral-wool thickness/conductivity covering unoccupied duct area."
+    fan_efficiency:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Omitted in Araiz et al. (2020) Eq. (1)"
+      original_currency_year: "N/A"
+      notes: "Required to compute W_aux = dP_fan * V_dot / eta_fan; cite industrial ID-fan manufacturer datasheet."
+
+  power_electronics_and_mismatch:
+    dcdc_switching_loss_coefficient:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "W/Hz or dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from Montecucco et al. (2017); see Refs. [15, 16]"
+      original_currency_year: "N/A"
+      notes: "Needed for load-dependent converter efficiency curve eta_conv(P/P_rated, V_in/V_out)."
+    dcdc_conduction_loss_coefficient:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "Ohm"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from Montecucco et al. (2017); see Refs. [15, 16]"
+      original_currency_year: "N/A"
+      notes: "MOSFET R_DS(on) and inductor DCR loss terms absent from core PDFs."
+    dcdc_quiescent_power_loss:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "W"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from Montecucco et al. (2017); see Refs. [15, 16]"
+      original_currency_year: "N/A"
+      notes: "Controller/gate-drive fixed standby loss critical at low part-load fractions."
+    dcdc_part_load_efficiency_curve:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from Montecucco et al. (2017); see Refs. [15, 16]"
+      original_currency_year: "N/A"
+      notes: "Only peak upper bound (0.97) is reported in Montecucco (2017); full curve requires Ref. [15] or datasheet."
+    thermal_electrical_array_mismatch_loss_factor:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Qualitative only in Montecucco (2017) Sec. 4, p. 6; see Ref. [18]"
+      original_currency_year: "N/A"
+      notes: "Series/parallel mismatch equation under spatial delta-T spread absent; obtain from Montecucco, Siviter & Knox (2014), Appl. Energy 123:47-54."
+    power_electronics_capex_eur_per_w:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "EUR/W_el"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "Neither Araiz (2020) nor Luo (2025) includes MPPT/DC-DC/inverter CAPEX."
+
+  transient_duty_cycle_industrial:
+    industrial_duty_cycle_profile:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "time series (K, kg/s)"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Luo (2025) uses automotive HWFET 765 s cycle (non-transferable)"
+      original_currency_year: "N/A"
+      notes: "Obtain stationary furnace/kiln/oven load-duration profile; use energy-weighted integration per Luo (2025) methodology."
+    industrial_part_load_yield_derating_factor:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Luo (2025) automotive range 0.4457-0.7184 (reference only)"
+      original_currency_year: "N/A"
+      notes: "Automotive P_avg/P_max ratio illustrates severity of part-load derating but must NOT be copied directly to stationary industrial plants."
+
+  economics_and_tco:
+    annual_om_capex_fraction:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "1/yr"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Araiz (2020) sets M_t=0 (but LCOE implies ~0.02/yr if t=0)"
+      original_currency_year: "N/A"
+      notes: "Industrial HX fouling cleaning, fan maintenance, and power-electronics upkeep require verified non-zero O&M fraction."
+    teg_annual_degradation_rate:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "1/yr"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Flagged as future work in Montecucco (2017) p. 6"
+      original_currency_year: "N/A"
+      notes: "Thermal-cycling fatigue and solder/interconnect degradation absent from all 3 PDFs."
+    teg_module_replacement_lifetime:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "yr"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "Needed for TCO replacement cashflows when module life < 30 yr plant life."
+    industrial_electricity_tariff_eur_per_kwh:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "EUR/kWh"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Luo (2025) uses $0.14/kWh; Montecucco (2017) uses £0.15/kWh"
+      original_currency_year: "N/A"
+      notes: "Use current Eurostat non-household industrial electricity price band for EU/SUSTENET benchmarking."
+    eur_inflation_escalation_2018_to_target_year:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from Araiz et al. (2020)"
+      original_currency_year: "N/A"
+      notes: "Escalator (e.g., Eurostat HICP / CEPCI) to bring 2016/2018 Araiz vendor quotes to target analysis year."
+    usd_to_eur_fx_rate:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "EUR/USD"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "Official ECB exchange rate required only if comparing Luo (2025) USD figures in EUR."
+    gbp_to_eur_fx_rate:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "EUR/GBP"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "Official ECB exchange rate required only if comparing Montecucco (2017) GBP figures in EUR."
+    tco_balance_of_plant_installation_factor:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "dimensionless"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Absent from all 3 core PDFs"
+      original_currency_year: "N/A"
+      notes: "EPC, labor, bypass damper, structural supports, piping, and commissioning multiplier for full industrial TCO."
+
+# ------------------------------------------------------------------------------
+# 3. LUO ET AL. (2025) TRANSIENT REFERENCE — AUTOMOTIVE / VEHICLE-SPECIFIC ONLY
+#    Do NOT mix directly into industrial_baseline_case without re-parameterizing.
+# ------------------------------------------------------------------------------
+luo_2025_transient_reference:
+  system_geometry:
+    total_tem_count:
+      value: 24
+      unit: "dimensionless"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 3, p. 7; Section 4.2, p. 8; Fig. 1, p. 3"
+      original_currency_year: "N/A"
+      notes: "2 TEMs per 1/12 symmetric sector x 12 = 24 TEMs (p. 3 prose erroneously says 'two on each side')."
+    vapor_chamber_count:
+      value: 12
+      unit: "dimensionless"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "VEHICLE-SPECIFIC packaging; modeled as homogeneous solid without phase-change physics."
+    pn_pairs_per_tem:
+      value: 195
+      unit: "dimensionless"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "390 legs total; paper lists 399 copper sheets (series layout normally uses 2*195+1 = 391)."
+    leg_width_and_depth:
+      value: 1.4
+      unit: "mm"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 2.1, p. 3; Fig. 1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Square leg cross-section 1.4 mm x 1.4 mm."
+    leg_height:
+      value: 1.6
+      unit: "mm"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 2.1, p. 3; Fig. 1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Thermoelectric leg height."
+    ceramic_plate_length:
+      value: 193.0
+      unit: "mm"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Rectangular TEM footprint: 193 mm x 9.6 mm = 1852.8 mm2."
+    ceramic_plate_width:
+      value: 9.6
+      unit: "mm"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 2.1, p. 3"
+      original_currency_year: "N/A"
+      notes: "Rectangular TEM width."
+    ceramic_plate_thickness:
+      value: 0.7
+      unit: "mm"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 2.1, p. 3; Fig. 1, p. 3"
+      original_currency_year: "N/A"
+      notes: "2 ceramic plates per TEM."
+    tem_total_thickness:
+      value: 3.8
+      unit: "mm"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Fig. 1, p. 3; Section 3 Eq. (3), p. 7"
+      original_currency_year: "N/A"
+      notes: "2*0.7 + 2*0.4 + 1.6 = 3.8 mm."
+    exhaust_channel_diameter:
+      value: 40.0
+      unit: "mm"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Fig. 1, p. 3"
+      original_currency_year: "N/A"
+      notes: "VEHICLE-SPECIFIC automotive tailpipe scale."
+    exhaust_channel_length:
+      value: 195.0
+      unit: "mm"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Fig. 1, p. 3"
+      original_currency_year: "N/A"
+      notes: "VEHICLE-SPECIFIC axial length."
+    fixed_load_resistance_per_tem:
+      value: 3.75
+      unit: "Ohm"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 3 Eq. (1), p. 7"
+      original_currency_year: "N/A"
+      notes: "VEHICLE-SPECIFIC steady-state matched resistance; no MPPT converter modeled."
+
+  boundary_and_cycle_conditions:
+    coolant_inlet_temp:
+      value: 300.0
+      unit: "K"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Table 2, p. 7"
+      original_currency_year: "N/A"
+      notes: "VERIFIED 300 K (NOT 330 K). Unrealistically cold for real ICE coolant; zero pumping power charged."
+    coolant_inlet_velocity:
+      value: 1.0
+      unit: "m/s"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Table 2, p. 7"
+      original_currency_year: "N/A"
+      notes: "VEHICLE-SPECIFIC fixed velocity; zero pumping parasitic penalty."
+    ambient_temp:
+      value: 300.0
+      unit: "K"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Table 2, p. 7"
+      original_currency_year: "N/A"
+      notes: "Used as T_a in exergy Eq. (Sec.3-4)."
+    ambient_convection_h:
+      value: 15.0
+      unit: "W/(m2*K)"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Table 2, p. 7"
+      original_currency_year: "N/A"
+      notes: "Outer exposed surface convective loss coefficient."
+    hwfet_cycle_duration:
+      value: 765.0
+      unit: "s"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 3 Eq. (6), p. 7"
+      original_currency_year: "N/A"
+      notes: "VEHICLE-SPECIFIC highway driving cycle; 8 cycles simulated, 6th cycle selected."
+    cycles_per_day:
+      value: 38
+      unit: "cycles/day"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 3 Eq. (6), p. 7"
+      original_currency_year: "N/A"
+      notes: "Text states 8 h/day; 38 * 765 s = 29070 s = 8.075 h/day (2947.375 h/yr effective)."
+    days_per_year:
+      value: 365
+      unit: "days/yr"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 3 Eq. (6), p. 7"
+      original_currency_year: "N/A"
+      notes: "Effective annual operating duration = 2947.375 h/yr."
+    tem_effective_thermal_conductivity:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "W/(m*K)"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Delegated to Ref. [24] (Luo et al., Energy 307, 2024)"
+      original_currency_year: "N/A"
+      notes: "TE material properties and contact resistances omitted from Luo et al. (2025)."
+
+  economics_usd:
+    total_ateg_cost:
+      value: 183.27
+      unit: "USD"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Table 4, p. 16"
+      original_currency_year: "USD (2025 pub)"
+      notes: "VEHICLE-SPECIFIC hardware-only cost (no BoP, wiring, MPPT, installation, O&M, or discounting)."
+    tem_cost_total:
+      value: 136.80
+      unit: "USD"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Table 4, p. 16"
+      original_currency_year: "USD (2025 pub)"
+      notes: "74.64% of total ($5.70/TEM across 24 TEMs)."
+    hx_with_vc_cost:
+      value: 28.59
+      unit: "USD"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Table 4, p. 16"
+      original_currency_year: "USD (2025 pub)"
+      notes: "15.60% of total ATEG hardware cost."
+    heat_sink_cost:
+      value: 17.88
+      unit: "USD"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Table 4, p. 16"
+      original_currency_year: "USD (2025 pub)"
+      notes: "9.76% of total ATEG hardware cost."
+    electricity_price:
+      value: 0.14
+      unit: "USD/kWh"
+      source_paper: "Luo et al. (2025)"
+      table_or_section: "Section 3 Eq. (7), p. 7; Ref. [22]"
+      original_currency_year: "USD (2025 pub)"
+      notes: "US-style retail price basis used in simple undiscounted payback."
+
+  vehicle_results:
+    VEH_KENT800:
+      peak_power_W:
+        value: 200.35
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "Diesel truck 7.2 L, 1/6 exhaust flow split."
+      avg_power_W:
+        value: 89.30
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "Drops from #1 peak to #3 average under transient cycle."
+      yield_ratio_Pavg_to_Pmax:
+        value: 0.4457
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Derived from Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "89.30 / 200.35 = 44.57%."
+      avg_exhaust_heat_W:
+        value: 1481.24
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 14"
+        original_currency_year: "N/A"
+        notes: "Cycle-average exhaust heat absorbed."
+      cycle_energy_efficiency_true:
+        value: 0.0603
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Derived from Section 5.1, pp. 13-14"
+        original_currency_year: "N/A"
+        notes: "89.30 / 1481.24 = 6.03% (paper reports biased arithmetic avg 13.19%, max 188.30%)."
+      exergy_efficiency_reported:
+        value: 0.2755
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.2, p. 14"
+        original_currency_year: "N/A"
+        notes: "TEM-surface exergy boundary (excludes HX irreversibility)."
+      annual_generation_kWh:
+        value: 263.20
+        unit: "kWh/yr"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Computed from Sec. 3 Eq. (6), p. 7"
+        original_currency_year: "N/A"
+        notes: "365 * 38 * 765 * 89.30 * 0.001 / 3600 = 263.20 kWh/yr."
+      simple_payback_yr:
+        value: 4.97
+        unit: "yr"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.3 & Fig. 14, p. 16"
+        original_currency_year: "USD (2025 pub)"
+        notes: "183.27 / (0.14 * 263.20) = 4.974 yr (vs. 2.22 yr if falsely evaluated at peak 200.35 W)."
+
+    VEH_KENT400:
+      peak_power_W:
+        value: 183.29
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "Diesel truck 7.3 L, 1/6 exhaust flow split."
+      avg_power_W:
+        value: 124.71
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "Rank #1 under transient cycle averaging."
+      yield_ratio_Pavg_to_Pmax:
+        value: 0.6804
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Derived from Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "124.71 / 183.29 = 68.04%."
+      avg_exhaust_heat_W:
+        value: 1807.05
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 14"
+        original_currency_year: "N/A"
+        notes: "Cycle-average exhaust heat absorbed."
+      cycle_energy_efficiency_true:
+        value: 0.0690
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Derived from Section 5.1, pp. 13-14"
+        original_currency_year: "N/A"
+        notes: "124.71 / 1807.05 = 6.90% (paper reports arithmetic avg 7.54%)."
+      exergy_efficiency_reported:
+        value: 0.2856
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Abstract p. 1; Sec. 5.2 p. 14; Conclusion (2) p. 17"
+        original_currency_year: "N/A"
+        notes: "p. 16 top-left erroneously copy-pastes 28.27% (VEH_SUV value)."
+      annual_generation_kWh:
+        value: 367.57
+        unit: "kWh/yr"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Computed from Sec. 3 Eq. (6), p. 7"
+        original_currency_year: "N/A"
+        notes: "365 * 38 * 765 * 124.71 * 0.001 / 3600 = 367.57 kWh/yr."
+      simple_payback_yr:
+        value: 3.56
+        unit: "yr"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.3 & Fig. 14, p. 16"
+        original_currency_year: "USD (2025 pub)"
+        notes: "183.27 / (0.14 * 367.57) = 3.561 yr (vs. 2.42 yr if peak used)."
+
+    VEH_SUV:
+      peak_power_W:
+        value: 140.72
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "Gasoline SUV 3.0 L, full exhaust flow."
+      avg_power_W:
+        value: 101.09
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "Rank #2 under transient cycle averaging."
+      yield_ratio_Pavg_to_Pmax:
+        value: 0.7184
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Derived from Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "101.09 / 140.72 = 71.84%."
+      avg_exhaust_heat_W:
+        value: 1591.23
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 14"
+        original_currency_year: "N/A"
+        notes: "Cycle-average exhaust heat absorbed."
+      cycle_energy_efficiency_true:
+        value: 0.0635
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Derived from Section 5.1, pp. 13-14"
+        original_currency_year: "N/A"
+        notes: "101.09 / 1591.23 = 6.35% (paper reports arithmetic avg 7.00%)."
+      exergy_efficiency_reported:
+        value: 0.2827
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.2, p. 14"
+        original_currency_year: "N/A"
+        notes: "TEM-surface exergy boundary."
+      annual_generation_kWh:
+        value: 297.95
+        unit: "kWh/yr"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Computed from Sec. 3 Eq. (6), p. 7"
+        original_currency_year: "N/A"
+        notes: "365 * 38 * 765 * 101.09 * 0.001 / 3600 = 297.95 kWh/yr."
+      simple_payback_yr:
+        value: 4.39
+        unit: "yr"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.3 & Fig. 14, p. 16"
+        original_currency_year: "USD (2025 pub)"
+        notes: "183.27 / (0.14 * 297.95) = 4.394 yr (vs. 3.16 yr if peak used)."
+
+    VEH_SMCAR:
+      peak_power_W:
+        value: 69.23
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "Gasoline passenger car 1.9 L, full exhaust flow."
+      avg_power_W:
+        value: 49.58
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "Rank #4; VEH_KENT400 is 151.53% higher (Conclusion (2) misprints 39.65%)."
+      yield_ratio_Pavg_to_Pmax:
+        value: 0.7162
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Derived from Section 5.1, p. 13"
+        original_currency_year: "N/A"
+        notes: "49.58 / 69.23 = 71.62%."
+      avg_exhaust_heat_W:
+        value: 1087.85
+        unit: "W"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.1, p. 14"
+        original_currency_year: "N/A"
+        notes: "Cycle-average exhaust heat absorbed."
+      cycle_energy_efficiency_true:
+        value: 0.0456
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Derived from Section 5.1, pp. 13-14"
+        original_currency_year: "N/A"
+        notes: "49.58 / 1087.85 = 4.56% (paper reports arithmetic avg 5.18%)."
+      exergy_efficiency_reported:
+        value: 0.2656
+        unit: "dimensionless"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.2, p. 14"
+        original_currency_year: "N/A"
+        notes: "TEM-surface exergy boundary."
+      annual_generation_kWh:
+        value: 146.13
+        unit: "kWh/yr"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Computed from Sec. 3 Eq. (6), p. 7"
+        original_currency_year: "N/A"
+        notes: "365 * 38 * 765 * 49.58 * 0.001 / 3600 = 146.13 kWh/yr."
+      simple_payback_yr:
+        value: 8.96
+        unit: "yr"
+        source_paper: "Luo et al. (2025)"
+        table_or_section: "Section 5.3 & Fig. 14, p. 16"
+        original_currency_year: "USD (2025 pub)"
+        notes: "183.27 / (0.14 * 146.13) = 8.958 yr (vs. 6.42 yr if peak used)."
+
+# ------------------------------------------------------------------------------
+# 4. MONTECUCCO ET AL. (2017) REFERENCE — DOMESTIC STOVE CHP EXPERIMENT
+# ------------------------------------------------------------------------------
+montecucco_2017_power_electronics_reference:
+  hardware:
+    teg_model:
+      value: "GM250-241-10-12"
+      unit: "N/A"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 2; Footnotes 1 & 4"
+      original_currency_year: "N/A"
+      notes: "European Thermodynamics Bi2Te3 module (241 couples implied by code; 11.3 W implied by URL)."
+    teg_count:
+      value: 4
+      unit: "dimensionless"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 2"
+      original_currency_year: "N/A"
+      notes: "Wired as 2 parallel pairs (TEGa||TEGb and TEGc||TEGd)."
+    teg_footprint_area:
+      value: 0.0016
+      unit: "m2"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 2; Section 4, p. 4"
+      original_currency_year: "N/A"
+      notes: "40 mm x 40 mm = 16 cm2 per module (64 cm2 total)."
+    teg_max_continuous_temp:
+      value: 250.0
+      unit: "degC"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 4, p. 4"
+      original_currency_year: "N/A"
+      notes: "Short-term survival < 300 degC (solder melting limit)."
+    mppt_converter_model:
+      value: "KM2-30V synchronous Buck-Boost"
+      unit: "N/A"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 3; Fig. 5, p. 4; Ref. [16]"
+      original_currency_year: "2015 technical report (Ref. [16])"
+      notes: "2 converters, each tracking 2 parallel TEGs, outputs paralleled to 12-V battery."
+    mppt_tracking_efficiency:
+      value: 0.99
+      unit: "dimensionless"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 3; Ref. [16]"
+      original_currency_year: "2015 technical report (Ref. [16])"
+      notes: "Reported as 'exceeds 99%' (>0.99)."
+    converter_peak_electrical_efficiency:
+      value: 0.97
+      unit: "dimensionless"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 3; Ref. [16]"
+      original_currency_year: "2015 technical report (Ref. [16])"
+      notes: "Reported as 'up to 97%' (<=0.97)."
+    battery_bus_voltage:
+      value: 12.0
+      unit: "V"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 3; Fig. 5, p. 4"
+      original_currency_year: "N/A"
+      notes: "12 V, 12 Ah lead-acid battery (varies ~12.3-14.3 V during experiment)."
+    water_pump_power_W:
+      value: 8.0
+      unit: "W"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 2; Section 4, p. 4"
+      original_currency_year: "N/A"
+      notes: "24-V dc pump (voltage mismatch vs. 12-V battery unexplained in paper)."
+    water_volumetric_flow_L_min:
+      value: 4.5
+      unit: "L/min"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 2, p. 2"
+      original_currency_year: "N/A"
+      notes: "Equals 0.075 L/s (7.5e-5 m3/s)."
+
+  measured_performance_and_uk_economics:
+    peak_electrical_power_post_mppt:
+      value: 42.0
+      unit: "W"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Abstract p. 1; Section 4 p. 4; Fig. 8 p. 6"
+      original_currency_year: "N/A"
+      notes: "Reported as '>42 W' at delta-T = 250 degC (includes MPPT losses)."
+    avg_electrical_power_post_mppt:
+      value: 27.0
+      unit: "W"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Abstract p. 1; Section 4 p. 4"
+      original_currency_year: "N/A"
+      notes: "Average over 2-h burning experiment (excluding initial 16 min)."
+    avg_power_density:
+      value: 0.42
+      unit: "W/cm2"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 4, p. 4"
+      original_currency_year: "N/A"
+      notes: "27 W / 64 cm2 = 0.422 W/cm2."
+    avg_thermal_power_to_water:
+      value: 582.0
+      unit: "W"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 4, p. 6; Section 5, p. 7"
+      original_currency_year: "N/A"
+      notes: "Abstract/Highlights round to 600 W_th."
+    system_efficiency_range:
+      value: [0.04, 0.05]
+      unit: "dimensionless"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 4, p. 6"
+      original_currency_year: "N/A"
+      notes: "Eq. (2) post-MPPT boundary; Fig. 8 tail reaches ~0.062."
+    uk_electricity_price_gbp:
+      value: 0.15
+      unit: "GBP/kWh"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 5, p. 7"
+      original_currency_year: "GBP (2015 submission; 2017 pub)"
+      notes: "DOMESTIC UK tariff — do NOT copy directly into industrial EUR case."
+    uk_coal_price_gbp:
+      value: 0.036
+      unit: "GBP/kWh"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 5, p. 7"
+      original_currency_year: "GBP (2015 submission; 2017 pub)"
+      notes: "Domestic solid-fuel cost assumption."
+    uk_annual_gross_thermal_saving_gbp:
+      value: 126.0
+      unit: "GBP/yr"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 5, p. 7"
+      original_currency_year: "GBP (2015 submission; 2017 pub)"
+      notes: "Domestic hot water only (2.3 kWh/d * 0.15 * 365 = 125.93 GBP/yr); excludes electricity value & CAPEX."
+    uk_annual_net_thermal_saving_gbp:
+      value: 96.0
+      unit: "GBP/yr"
+      source_paper: "Montecucco et al. (2017)"
+      table_or_section: "Section 5, p. 7"
+      original_currency_year: "GBP (2015 submission; 2017 pub)"
+      notes: "After deducting coal fuel cost assuming 100% thermal transfer efficiency."
+    analytical_mismatch_model_ref18:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "N/A"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Montecucco et al. (2017) Ref. [18]"
+      original_currency_year: "N/A"
+      notes: "Montecucco, Siviter & Knox (2014), Appl. Energy 123:47-54 — required for series/parallel mismatch equations."
+    analytical_converter_loss_model_ref15_16:
+      value: "NEEDS_EXTERNAL_CITATION"
+      unit: "N/A"
+      source_paper: "NEEDS_EXTERNAL_CITATION"
+      table_or_section: "Montecucco et al. (2017) Refs. [15, 16]"
+      original_currency_year: "N/A"
+      notes: "Montecucco & Knox (2015), IEEE Trans. Power Electron. 30:828-39 & TCS KM2 report — required for DC-DC loss curves."
